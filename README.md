@@ -5,6 +5,7 @@ WinerDrop 的 iPhone 客户端，面向 iOS 16 及以上版本。与运行 Winer
 ## GitHub Actions 打包
 
 1. 在 **Actions → Build iOS IPA** 选择 **Run workflow**，或向 `main` 推送客户端、测试、打包脚本或工作流的改动。
+   如果一直排队，可在手动运行时切换 `host`（Intel 或 Apple Silicon）。这只改变编译机器，不改变真机包的 arm64 架构。
 2. 工作流先运行 Swift 检查，编译模拟器版，再使用 `iphoneos` SDK 构建真机 Release 版，检查平台、架构及界面资源。
 3. 打开成功的运行记录，下载 **Artifacts** 中的 `WinerDrop-iOS-unsigned-…` 并解压。包含 `WinerDrop-unsigned.ipa` 和 `SHA256SUMS`，保留 30 天。可用 `shasum -a 256 -c SHA256SUMS` 或 PowerShell `Get-FileHash .\WinerDrop-unsigned.ipa` 核对摘要。
 

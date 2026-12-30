@@ -10,18 +10,26 @@ on:
       - '*.sh'
       - '.github/workflows/build-ios.yml'
   workflow_dispatch:
+    inputs:
+      host:
+        description: Standard macOS build host (both produce iPhone arm64 binaries)
+        type: choice
+        default: macos-26-intel
+        options:
+          - macos-26-intel
+          - macos-26
 
 permissions:
   contents: read
 
 concurrency:
-  group: ios-${{ github.ref }}
+  group: ios-${{ github.ref }}-${{ inputs.host || 'macos-26-intel' }}
   cancel-in-progress: true
 
 jobs:
   build:
     name: Check and package unsigned iPhone app
-    runs-on: macos-26
+    runs-on: ${{ inputs.host == 'macos-26' && 'macos-26' || 'macos-26-intel' }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
