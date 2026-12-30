@@ -1,0 +1,74 @@
+:root {
+  --bg: #f4f5f4; --surface: #fff; --ink: #171a1c; --muted: #5a6165; --line: #d3d7d3;
+  --blue: #1f5fe0; --on-blue: #fff; --bad: #b3372a; --good: #127642;
+  font: 16px/1.5 -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: var(--bg); color: var(--ink); -webkit-text-size-adjust: 100%;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #262726; --surface: #313231; --ink: #f7f5ef; --muted: #c4c2ba; --line: #555654;
+    --blue: #8fb0ff; --on-blue: #14203a; --bad: #f09a8e; --good: #69d598;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: auto; padding: 0 24px; max-width: 510px; overflow-wrap: anywhere; }
+header, .primary, .row, .entry, li, .indicator { display: flex; align-items: center; }
+header { min-height: 72px; gap: 10px; font-size: 20px; letter-spacing: -.025em; }
+header img { border-radius: 9px; }
+header button { margin-left: auto; font-size: 15px; }
+section { display: flex; flex-direction: column; min-height: calc(100dvh - 72px); }
+h1, h2, p, ul { margin: 0; padding: 0; }
+h1 { font-size: 30px; line-height: 1.22; letter-spacing: -.02em; }
+h2 { margin: 38px 0 13px; font-size: 19px; }
+p, footer, .row, #empty, small, label { color: var(--muted); }
+button, input { appearance: none; border: none; background: none; font: inherit; color: inherit; padding: 0; min-width: 0; }
+button { cursor: pointer; min-height: 46px; min-width: 46px; color: var(--blue); font-weight: 600; touch-action: manipulation; }
+button:active { opacity: .68; }
+button:disabled { cursor: default; color: var(--muted); }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.primary { font-size: 17px; justify-content: center; width: 100%; min-height: 54px; gap: 10px; background: var(--blue); color: var(--on-blue); border-radius: 13px; }
+.primary:disabled { background: var(--line); color: var(--ink); }
+button svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.intro { margin: auto 0; text-align: center; padding: 26px 0 35px; }
+.devices { width: min(68%, 232px); display: block; margin: 0 auto 32px; }
+.intro p { margin-top: 13px; line-height: 1.65; font-size: 15px; }
+.actions { margin-bottom: auto; }
+label { display: block; margin: 26px 0 9px; font-size: 14px; }
+.entry { padding: 0 5px 0 15px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.entry:focus-within { border-color: var(--blue); }
+input { flex: 1; width: 100%; min-height: 51px; font-variant-numeric: tabular-nums; }
+input::placeholder { color: var(--muted); opacity: 1; }
+input:focus { outline: none; }
+.entry button { flex-shrink: 0; padding: 0 11px; }
+#feedback, #result, #offline { margin: 14px 0; font-size: 15px; }
+#result:not(.error) { color: var(--good); }
+.error { color: var(--bad); }
+footer { margin-top: auto; text-align: center; padding: 38px 0 20px; font-size: 12px; text-wrap: pretty; }
+.connection { margin: 23px 0 28px; }
+.indicator { gap: 7px; color: var(--good); font-size: 14px; margin-bottom: 6px; }
+.indicator::before { content: ''; width: 8px; height: 8px; background: currentColor; border-radius: 50%; }
+.indicator.lost { color: var(--bad); }
+#endpoint { margin-top: 4px; font-variant-numeric: tabular-nums; }
+#empty { text-align: center; font-size: 15px; padding: 38px 0; line-height: 1.8; border-top: 1px solid var(--line); }
+#transfer { margin-top: 22px; }
+#filename { display: block; font-size: 17px; }
+#verifiedInfo { margin: 6px 0 16px; }
+progress { display: block; width: 100%; margin: 12px 0 0; height: 7px; accent-color: var(--blue); }
+.row, li { justify-content: space-between; gap: 12px; }
+.row { font-size: 14px; }
+.row button, li button { flex-shrink: 0; font-size: 16px; }
+.row .primary { flex-shrink: 1; }
+li { border-top: 1px solid var(--line); padding: 13px 0; }
+li div { min-width: 0; }
+li small { display: block; font-size: 14px; margin-top: 3px; }
+@media (max-width: 360px), (max-height: 650px) {
+  body { padding: 0 18px; }
+  .intro { padding: 12px 0 24px; }
+  .devices { width: 152px; margin-bottom: 18px; }
+  h1 { font-size: 26px; }
+  .intro p { font-size: 14px; }
+  footer { padding-top: 22px; }
+  #home:has(#feedback:not([hidden])) .devices { width: 100px; margin-bottom: 12px; }
+  #home:has(#feedback:not([hidden])) .intro { padding-top: 2px; padding-bottom: 14px; }
+}

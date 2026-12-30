@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>WinerDrop</title>
+  <link rel="icon" href="mark.png">
+  <link rel="stylesheet" href="app.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <img src="mark.png" width="35" height="35" alt="">
+    <strong lang="en">WinerDrop</strong>
+    <button type="button" id="disconnect" hidden>断开连接</button>
+  </header>
+  <main>
+    <section id="home" aria-labelledby="connectTitle">
+      <div class="intro">
+        <svg class="devices" viewBox="0 0 242 126" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="3.2" fill="var(--surface)">
+            <rect x="19" y="22" width="132" height="86" rx="7"/>
+            <path d="M7 103h156q-1 11-14 11H21q-13 0-14-11Z"/>
+            <rect x="174" y="9" width="59" height="106" rx="12"/>
+            <path d="M196 17h15m-16 90h17M72 104h26"/>
+          </g>
+          <g stroke="var(--blue)" stroke-width="3.3">
+            <path d="M83 54h101m-9-9 9 9-9 9"/>
+            <path d="M204 76H104" stroke-dasharray="3 7"/>
+            <path d="m113 67-9 9 9 9"/>
+            <rect x="49" y="42" width="32" height="41" rx="4" fill="var(--surface)"/>
+            <path d="M58 54h14M58 63h14M58 72h7"/>
+          </g>
+        </svg>
+        <h1 id="connectTitle">连接电脑</h1>
+        <p>让 iPhone 和电脑连接同一 Wi-Fi，<br>然后扫描电脑上 WinerDrop 的二维码。</p>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" id="scan">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5q0-1 1-1h4m6 0h4q1 0 1 1v4m0 6v4q0 1-1 1h-4m-6 0H5q-1 0-1-1v-4M3 12h18"/></svg>
+          扫描二维码
+        </button>
+        <form id="manual">
+          <label for="address" id="entryLabel">或手动输入电脑地址</label>
+          <div class="entry">
+            <input type="text" inputmode="url" enterkeyhint="go" id="address" maxlength="64" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="192.168.1.8:8765" required>
+            <button type="submit" id="connect" disabled>连接</button>
+          </div>
+        </form>
+        <p role="status" id="feedback" hidden></p>
+      </div>
+      <footer>HTTP 未加密，请只在可信局域网中使用。</footer>
+    </section>
+
+    <section id="workspace" hidden aria-labelledby="computerTitle">
+      <div class="connection">
+        <div class="indicator" id="status" role="status">已连接</div>
+        <h1 id="computerTitle" lang="en">Windows</h1>
+        <p id="endpoint"></p>
+      </div>
+      <p class="error" id="offline" role="alert" hidden>与电脑的连接已中断，正在重试。请检查 Wi-Fi 和电脑端服务。</p>
+      <button class="primary" type="button" id="pick">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10.5 13.5M21 3l-7 18-3.5-7.5L3 10Z"/></svg>
+        选择文件发到电脑
+      </button>
+      <div id="transfer" hidden>
+        <strong id="filename" dir="auto"></strong>
+        <div id="running">
+          <progress id="bar" max="100" aria-label="当前步骤进度"></progress>
+          <div class="row"><span id="phase" role="status"></span><button id="cancel" type="button">取消</button></div>
+        </div>
+        <div id="verified" hidden>
+          <p id="verifiedInfo" role="status"></p>
+          <div class="row"><button class="primary" id="save" type="button">存储到“文件”</button><button id="discard" type="button">放弃</button></div>
+        </div>
+      </div>
+      <p role="status" id="result" hidden></p>
+      <h2>电脑发来的文件</h2>
+      <div id="empty">还没有文件。<br>在电脑上选择文件发送，这里会自动更新。</div>
+      <ul id="files" aria-label="电脑发来的文件" aria-live="polite"></ul>
+      <footer>传输时请保持 App 在前台，并避免锁屏。</footer>
+    </section>
+  </main>
+</body>
+</html>
