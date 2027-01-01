@@ -40,7 +40,7 @@
       <div class="actions">
         <button class="primary" type="button" id="scan">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5q0-1 1-1h4m6 0h4q1 0 1 1v4m0 6v4q0 1-1 1h-4m-6 0H5q-1 0-1-1v-4M3 12h18"/></svg>
-          扫描二维码
+          扫码连接电脑
         </button>
         <form id="manual">
           <label for="address" id="entryLabel">或手动输入电脑地址</label>
@@ -83,5 +83,25 @@
       <footer>传输时请保持 App 在前台，并避免锁屏。</footer>
     </section>
   </main>
+
+  <!-- 新文件到达提示（AirDrop 风格）：由 app.js 的 showArrival 控制，默认隐藏 -->
+  <div id="arrival" class="arrival" hidden>
+    <div class="arrival-scrim" id="arrivalScrim" aria-hidden="true"></div>
+    <div class="arrival-sheet" id="arrivalSheet" role="alertdialog" aria-modal="true" aria-labelledby="arrivalTitle" aria-describedby="arrivalFile arrivalMeta" tabindex="-1">
+      <div class="arrival-radar" aria-hidden="true">
+        <span class="ring"></span><span class="ring"></span><span class="ring"></span>
+        <span class="arrival-icon">
+          <svg viewBox="0 0 24 24"><path d="M13 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9z"/><path d="M13 3v6h6"/></svg>
+        </span>
+      </div>
+      <p class="arrival-kicker" id="arrivalTitle">收到来自电脑的文件</p>
+      <strong class="arrival-file" id="arrivalFile" dir="auto"></strong>
+      <p class="arrival-meta" id="arrivalMeta"></p>
+      <div class="arrival-actions">
+        <button class="primary" type="button" id="arrivalAccept">接收</button>
+        <button class="arrival-later" type="button" id="arrivalLater">稍后</button>
+      </div>
+    </div>
+  </div>
 </body>
 </html>

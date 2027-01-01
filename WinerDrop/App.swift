@@ -88,7 +88,7 @@ extension AppViewController: DataScannerViewControllerDelegate {
             }
             do {
                 let computer = try Computer(payload)
-                // Scanning fills the form. Only the user's confirmation starts networking.
+                // Only a validated scan triggers auto-connect. Never pass the raw QR payload to WebKit.
                 self?.send("address", ["address": computer.address])
             } catch {
                 self?.send("failed", ["message": "不是 WinerDrop 局域网地址，请扫描电脑端的二维码。"])
